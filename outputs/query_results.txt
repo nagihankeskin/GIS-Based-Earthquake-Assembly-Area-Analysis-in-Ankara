@@ -1,0 +1,102 @@
+SET
+Q1 (UC6, planner): neighbourhoods whose nearest mapped/candidate area is beyond 500 m on foot
+ district_name |            name            | walk_m | straight_m | est_pop 
+---------------+----------------------------+--------+------------+---------
+ Çankaya       | Çavuşlu Mahallesi          |  30642 |      18891 |    1856
+ Çankaya       | Akarlar Mahallesi          |  30471 |      18600 |     941
+ Çankaya       | Yayla Mahallesi            |  25399 |      17069 |    3348
+ Çankaya       | Tohumlar Mahallesi         |  19741 |      12343 |    3048
+ Çankaya       | Karahasanlı Mahallesi      |  19214 |      12950 |    1938
+ Çankaya       | Evciler Mahallesi          |  18169 |      11401 |     985
+ Keçiören      | Bağlum Güzelyurt Mahallesi |  15804 |      12577 |        
+ Çankaya       | Kömürcü Mahallesi          |  14417 |       9805 |     428
+ Keçiören      | Çalseki Mahallesi          |  14096 |      11458 |    5410
+ Keçiören      | Sarıbeyler Mahallesi       |  11209 |       9355 |    1478
+ Yenimahalle   | Karacakaya Mahallesi       |   5845 |       3880 |    5461
+ Çankaya       | Karataş Mahallesi          |   4567 |       3205 |    2992
+ Yenimahalle   | Memlik Mahallesi           |   4205 |       3614 |   26318
+ Çankaya       | Orta İmrahor Mahallesi     |   3037 |       2128 |     754
+ Çankaya       | Yeşilkent Mahallesi        |   2069 |       1734 |    5262
+(15 rows)
+
+Q2 (UC4, planner/authority): street coverage and estimated population within 500 m and 1000 m, per district
+ district_name | neighbourhoods | population_2025 | est_pop_500m | pct_500m | pct_1000m 
+---------------+----------------+-----------------+--------------+----------+-----------
+ Keçiören      |             51 |          931722 |       748429 |     80.3 |      88.2
+ Yenimahalle   |             58 |          721531 |       494182 |     68.5 |      81.7
+ Çankaya       |            124 |          952198 |       627020 |     65.8 |      83.7
+(3 rows)
+
+Q3 (UC5, analyst): capacity status - unknown stays unknown, never zero (BR-04)
+ verification_status | areas | with_documented_capacity | capacity_unknown | gross_footprint_m2 
+---------------------+-------+--------------------------+------------------+--------------------
+ candidate           |  1281 |                        0 |             1281 |           13930731
+ osm_mapped          |    15 |                        0 |               15 |              68935
+(2 rows)
+
+Q4 (UC5/UC10, planner): SCENARIO demand - 50 percent of park footprint usable, 1.5 m2 per person (assumptions, not documented capacity)
+ district_name |          name           | est_pop | scenario_places | shortfall 
+---------------+-------------------------+---------+-----------------+-----------
+ Keçiören      | Hisar Mahallesi         |   68564 |            1607 |     66957
+ Yenimahalle   | Yakacık Mahallesi       |   55154 |            7868 |     47286
+ Keçiören      | Karşıyaka Mahallesi     |   60331 |           13348 |     46983
+ Çankaya       | Beytepe Mahallesi       |   55373 |           11023 |     44350
+ Çankaya       | Yakupabdal Mahallesi    |   35524 |             879 |     34645
+ Yenimahalle   | Susuz Mahallesi         |   37519 |            4859 |     32660
+ Yenimahalle   | Memlik Mahallesi        |   26318 |               0 |     26318
+ Yenimahalle   | Kuzey Yıldızı Mahallesi |   27022 |            3845 |     23177
+ Keçiören      | Pınarbaşı Mahallesi     |   23845 |            1611 |     22234
+ Çankaya       | Dodurga Mahallesi       |   41618 |           21009 |     20609
+ Keçiören      | Kanuni Mahallesi        |   35803 |           17640 |     18163
+ Yenimahalle   | Yuvaköy Mahallesi       |   18297 |             694 |     17603
+ Keçiören      | Bademlik Mahallesi      |   21822 |            4310 |     17512
+ Keçiören      | Şehit Kubilay Mahallesi |   29258 |           15244 |     14014
+ Keçiören      | Şenlik Mahallesi        |   14163 |            2801 |     11362
+(15 rows)
+
+Q5 (UC10, response team): alternatives when the nearest area intersects a (synthetic) hazard zone
+       neighbourhood        | nearest_flagged | nearest_m | alternative | alternative_m 
+----------------------------+-----------------+-----------+-------------+---------------
+ Bağlum Güzelyurt Mahallesi |             959 |     15804 |         167 |         16393
+ Çalseki Mahallesi          |             959 |     14096 |         167 |         14685
+ Kösrelik Mahallesi         |             959 |      1630 |         167 |          2005
+ Emniyet Mahallesi          |              92 |       487 |         768 |           998
+ Serhat Mahallesi           |             687 |       670 |         235 |           809
+ Hasköy Mahallesi           |             466 |       162 |         519 |           682
+ Çayyolu Mahallesi          |            1068 |       430 |        1238 |           621
+ Meşrutiyet Mahallesi       |            1006 |       392 |        1276 |           612
+ Eti Mahallesi              |             404 |       517 |         704 |           584
+ İlkadım Mahallesi          |            1279 |         0 |         920 |           561
+ Şenlik Mahallesi           |             420 |       350 |         419 |           547
+ Uğur Mumcu Mahallesi       |             205 |         0 |         204 |           508
+ Batı Sitesi Mahallesi      |             198 |       345 |         212 |           496
+ Ön Cebeci Mahallesi        |              28 |       318 |         291 |           469
+ Tepealtı Mahallesi         |             841 |       250 |          31 |           465
+(15 rows)
+
+Q6 (UC8, authority): areas flagged for review by hazard type (synthetic test zones)
+    hazard_type    | flagged_areas | intersections | all_synthetic 
+-------------------+---------------+---------------+---------------
+ flood_test        |           136 |           143 | t
+ landslide_test    |           208 |           217 | t
+ liquefaction_test |           167 |           178 | t
+(3 rows)
+
+Q7 (UC9, citizen): five nearest mapped assembly points to a location (32.7200, 39.8900), straight line
+          name           | verification_status | straight_m 
+-------------------------+---------------------+------------
+ Cumhuriyet Parkı        | osm_mapped          |        264
+ Kamer Genç Parkı        | osm_mapped          |        358
+ Ruhi Su Parkı           | osm_mapped          |        657
+ Yazıkırı Sitesi Parkı   | osm_mapped          |       1421
+ Gezinin Çocukları Parkı | osm_mapped          |       1448
+(5 rows)
+
+Q8 (planner): straight-line versus network distance (BR-06)
+ district_name | mean_straight_m | mean_walk_m | within_500_straight | within_500_walk | neighbourhoods 
+---------------+-----------------+-------------+---------------------+-----------------+----------------
+ Keçiören      |             866 |        1101 |                  45 |              42 |             51
+ Yenimahalle   |             338 |         450 |                  51 |              46 |             58
+ Çankaya       |            1058 |        1603 |                 108 |             100 |            124
+(3 rows)
+

@@ -14,6 +14,7 @@ classDiagram
         +int populationRecordId
         +int referenceYear
         +int populationTotal
+        +bool isEstimated
         +string sourceName
         +validateRecord()
     }
@@ -24,6 +25,7 @@ classDiagram
         +string verificationStatus
         +float usableAreaM2
         +int documentedCapacity
+        +float footprintAreaM2
         +geometry location
         +getSourceMetadata()
     }
@@ -32,12 +34,16 @@ classDiagram
         +string roadType
         +bool pedestrianAccess
         +float lengthM
+        +bigint source
+        +bigint target
         +geometry geom
     }
     class AccessibilityAssessment {
         +int assessmentId
         +date assessmentDate
+        +int proximityRank
         +float networkDistanceM
+        +float straightDistanceM
         +float thresholdM
         +string assessmentStatus
         +string method
@@ -46,6 +52,7 @@ classDiagram
     class HazardZone {
         +int hazardZoneId
         +string hazardType
+        +bool isSynthetic
         +string sourceName
         +geometry geom
     }

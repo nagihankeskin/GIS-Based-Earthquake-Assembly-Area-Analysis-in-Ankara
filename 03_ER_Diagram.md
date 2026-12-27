@@ -23,6 +23,7 @@ erDiagram
         int neighborhood_id FK
         int reference_year
         int population_total
+        bool is_estimated
         string source_name
     }
     ASSEMBLY_AREA {
@@ -33,6 +34,8 @@ erDiagram
         string verification_status
         float usable_area_m2
         int documented_capacity
+        float footprint_area_m2
+        geometry footprint
         geometry location
         string source_name
     }
@@ -41,7 +44,9 @@ erDiagram
         int neighborhood_id FK
         int assembly_area_id FK
         date assessment_date
+        int proximity_rank
         float network_distance_m
+        float straight_distance_m
         float threshold_m
         string assessment_status
         string method
@@ -51,11 +56,14 @@ erDiagram
         string road_type
         bool pedestrian_access
         float length_m
+        bigint source
+        bigint target
         geometry geom
     }
     HAZARD_ZONE {
         int hazard_zone_id PK
         string hazard_type
+        bool is_synthetic
         string source_name
         geometry geom
     }
